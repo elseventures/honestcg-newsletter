@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hotel Investing Playbook — Honest Capital Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: #0d0d0d;
+    font-family: 'Jost', sans-serif;
+    color: #e8e0d0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .email-wrapper {
+    max-width: 660px;
+    margin: 0 auto;
+    background-color: #111010;
+  }
+
+  /* Header */
+  .header {
+    background-color: #0d0d0d;
+    padding: 36px 48px 28px;
+    border-bottom: 1px solid #2a2620;
+    text-align: center;
+  }
+
+  .logo-wordmark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: #c9a84c;
+    text-transform: uppercase;
+  }
+
+  .logo-sub {
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: #8a7d65;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .issue-line {
+    margin-top: 20px;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    color: #5a5248;
+    text-transform: uppercase;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(160deg, #1a1710 0%, #0d0d0b 60%);
+    padding: 56px 48px 48px;
+    border-bottom: 1px solid #2a2620;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #c9a84c;
+    border: 1px solid rgba(201,168,76,0.35);
+    padding: 5px 14px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 500;
+    line-height: 1.18;
+    color: #f0e8d5;
+    margin-bottom: 20px;
+    letter-spacing: 0.01em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: #c9a84c;
+  }
+
+  .hero-intro {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: #a09080;
+    max-width: 520px;
+  }
+
+  /* Divider */
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c9a84c, transparent);
+    margin: 0 48px;
+    opacity: 0.4;
+  }
+
+  /* Section */
+  .section {
+    padding: 44px 48px;
+    border-bottom: 1px solid #1e1c19;
+  }
+
+  .section-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: #c9a84c;
+    margin-bottom: 10px;
+  }
+
+  .section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: #f0e8d5;
+    line-height: 1.25;
+    margin-bottom: 20px;
+    letter-spacing: 0.01em;
+  }
+
+  .section p {
+    font-size: 14.5px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: #a09080;
+    margin-bottom: 16px;
+  }
+
+  .section p:last-child { margin-bottom: 0; }
+
+  /* Capital stack cards */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .stack-card {
+    background: #191714;
+    border: 1px solid #2a2620;
+    padding: 22px 20px;
+  }
+
+  .stack-card-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #c9a84c;
+    margin-bottom: 8px;
+  }
+
+  .stack-card-pct {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: #f0e8d5;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stack-card p {
+    font-size: 13px;
+    color: #7a6f60;
+    line-height: 1.65;
+    margin-bottom: 0;
+  }
+
+  /* Brand table */
+  .brand-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 24px;
+    font-size: 13px;
+  }
+
+  .brand-table thead tr {
+    border-bottom: 1px solid #c9a84c;
+  }
+
+  .brand-table th {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #c9a84c;
+    padding: 10px 14px 10px 0;
+    text-align: left;
+    vertical-align: bottom;
+  }
+
+  .brand-table th:last-child { padding-right: 0; }
+
+  .brand-table td {
+    padding: 14px 14px 14px 0;
+    color: #a09080;
+    border-bottom: 1px solid #1e1c19;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+
+  .brand-table td:last-child { padding-right: 0; }
+
+  .brand-table td:first-child {
+    color: #e8dfc8;
+    font-weight: 500;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .brand-table tr:last-child td { border-bottom: none; }
+
+  /* Cap rate callout */
+  .callout-box {
+    background: #161410;
+    border-left: 3px solid #c9a84c;
+    padding: 20px 22px;
+    margin: 24px 0 0;
+  }
+
+  .callout-box p {
+    font-size: 13.5px;
+    color: #a09080;
+    margin-bottom: 0;
+    line-height: 1.75;
+  }
+
+  .callout-box strong {
+    color: #e8dfc8;
+    font-weight: 500;
+  }
+
+  /* Stat row */
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .stat-box {
+    background: #191714;
+    border: 1px solid #2a2620;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 600;
+    color: #c9a84c;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-desc {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: #6a6050;
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+
+  /* Anatomy pillars */
+  .pillar {
+    background: #161410;
+    border: 1px solid #2a2620;
+    padding: 26px 24px;
+    margin-top: 16px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .pillar-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 400;
+    color: rgba(201,168,76,0.25);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 38px;
+    text-align: right;
+    padding-top: 2px;
+  }
+
+  .pillar-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 500;
+    color: #e8dfc8;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .pillar-content p {
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: #7a7060;
+    margin-bottom: 0;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: linear-gradient(160deg, #1a1812 0%, #0f0e0c 100%);
+    padding: 52px 48px;
+    text-align: center;
+    border-bottom: 1px solid #2a2620;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    bottom: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 350px;
+    height: 200px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: #f0e8d5;
+    margin-bottom: 14px;
+    line-height: 1.2;
+    position: relative;
+  }
+
+  .cta-section p {
+    font-size: 14px;
+    font-weight: 300;
+    color: #7a7060;
+    line-height: 1.75;
+    max-width: 440px;
+    margin: 0 auto 32px;
+    position: relative;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: #c9a84c;
+    color: #0d0c0a;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 36px;
+    position: relative;
+  }
+
+  .cta-btn:hover { background: #d4b45e; }
+
+  /* Footer */
+  .footer {
+    background: #0a0a09;
+    padding: 36px 48px;
+    text-align: center;
+    border-top: 1px solid #1e1c19;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: #5a5248;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .footer-links {
+    margin-bottom: 20px;
+  }
+
+  .footer-links a {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #4a4540;
+    text-decoration: none;
+    margin: 0 12px;
+  }
+
+  .footer-links a:hover { color: #c9a84c; }
+
+  .footer-contact {
+    font-size: 12px;
+    color: #3a3530;
+    margin-bottom: 8px;
+  }
+
+  .footer-contact a {
+    color: #4a4540;
+    text-decoration: none;
+  }
+
+  .disclaimer {
+    font-size: 10px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: #3a3530;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #1a1815;
+    text-align: left;
+  }
+
+  @media (max-width: 580px) {
+    .header, .hero, .section, .cta-section, .footer { padding-left: 24px; padding-right: 24px; }
+    .gold-rule { margin: 0 24px; }
+    .hero h1 { font-size: 30px; }
+    .two-col, .stat-row { grid-template-columns: 1fr; }
+    .brand-table { font-size: 12px; }
+    .pillar { flex-direction: column; gap: 8px; }
+    .pillar-num { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="email-wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-wordmark">Honest Capital Group</div>
+    <div class="logo-sub">Hospitality Investment Intelligence</div>
+    <div class="issue-line">The Playbook Series &nbsp;·&nbsp; June 2026</div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-label">Foundational Series</div>
+    <h1>The Hotel Investor's<br /><em>Foundational Playbook</em></h1>
+    <p class="hero-intro">Hotel investment isn't just a traditional real estate play — it is a unique hybrid of commercial real estate ownership and daily business operations. Returns are generated from both Net Operating Income and the long-term capital appreciation of the physical asset.</p>
+  </div>
+
+  <div class="gold-rule"></div>
+
+  <!-- Section 1: Capital Stack -->
+  <div class="section">
+    <div class="section-label">Part I</div>
+    <h2>The Capital Stack:<br />Funding Your First Deal</h2>
+    <p>Every hotel deal requires a deliberate mix of equity and debt. A typical capital structure divides into 20–30% equity and 65–70% debt financing — and understanding both sides is critical before you underwrite any opportunity.</p>
+
+    <div class="two-col">
+      <div class="stack-card">
+        <div class="stack-card-label">Equity</div>
+        <div class="stack-card-pct">20–30%</div>
+        <p>Sourced from private retail investors, family offices, REITs, or private crowdfunding platforms.</p>
+      </div>
+      <div class="stack-card">
+        <div class="stack-card-label">Debt</div>
+        <div class="stack-card-pct">65–70%</div>
+        <p>Covered by relationship banks, capital market brokers, and specialized loan products. For first-time buyers, the SBA 7(a) loan — up to $5M — is highly recommended.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: Branding -->
+  <div class="section">
+    <div class="section-label">Part II</div>
+    <h2>The Branding Playbook</h2>
+    <p>When acquiring a property, you must decide whether to flag it with a recognized brand or operate independently. Brands provide massive distribution and loyalty program pipelines — but that firepower comes at a steep cost, often 5–7% of total rooms revenue plus central service fees.</p>
+
+    <table class="brand-table">
+      <thead>
+        <tr>
+          <th style="width:20%">Strategy</th>
+          <th style="width:25%">Distribution</th>
+          <th style="width:30%">Best Use Case</th>
+          <th style="width:25%">Cost</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Hard Brand</td>
+          <td>High — global reservation systems &amp; major loyalty programs</td>
+          <td>Markets with heavy corporate travel; assets needing a fast ramp-up</td>
+          <td>High — franchise &amp; central service fees reduce margin</td>
+        </tr>
+        <tr>
+          <td>Soft Brand</td>
+          <td>High — plugs into major networks while operating independently</td>
+          <td>Lifestyle properties with a unique story that still need booking volume</td>
+          <td>Moderate to High — retains identity while paying network fees</td>
+        </tr>
+        <tr>
+          <td>Independent</td>
+          <td>Low — relies entirely on organic marketing and OTAs</td>
+          <td>Boutique assets next to massive, inherent demand generators</td>
+          <td>Low upfront — requires exceptional marketing &amp; operational skill</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Section 3: Cap Rates -->
+  <div class="section">
+    <div class="section-label">Part III</div>
+    <h2>The Economic Equation:<br />Understanding Cap Rates</h2>
+    <p>Hotels are highly cyclical assets. Historically, for every 1% drop in U.S. GDP, hotel demand drops by roughly 4x. Understanding financial metrics is critical to underwriting a deal that can survive an economic downturn.</p>
+    <p>The capitalization rate (Cap Rate) is the most discussed valuation metric in commercial real estate. For buyers, a higher cap rate means a lower purchase price relative to income. For sellers, a lower cap rate reflects a higher property valuation.</p>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="stat-number">8–8.5%</div>
+        <div class="stat-desc">Current market average<br />stabilized hotel cap rate</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">7–8%</div>
+        <div class="stat-desc">Luxury &amp; trophy assets<br />in gateway markets</div>
+      </div>
+    </div>
+
+    <div class="callout-box">
+      <p><strong>A word of caution:</strong> Never buy on cap rate alone. An artificially high cap rate often hides a distressed property, a looming expiration of the brand flag, or a market facing sudden oversupply. Discipline in underwriting the income — not just the headline yield — is what separates a great deal from a costly mistake.</p>
+    </div>
+  </div>
+
+  <!-- Section 4: Anatomy -->
+  <div class="section">
+    <div class="section-label">Synthesis</div>
+    <h2>The Anatomy of a Great Deal</h2>
+    <p>When underwriting your first hotel acquisition, evaluate the opportunity against the three frameworks this playbook has covered.</p>
+
+    <div class="pillar">
+      <div class="pillar-num">1</div>
+      <div class="pillar-content">
+        <h3>Structure the Capital Stack Conservatively</h3>
+        <p>The right debt-to-equity ratio protects you when the cycle turns. Hotel demand can fall four times faster than GDP in a downturn, so over-leveraging is the fastest way to lose an otherwise sound asset. Build a capital structure that can service debt through a down year — not just a good one.</p>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-num">2</div>
+      <div class="pillar-content">
+        <h3>Understand the Brand Decision Before You Close</h3>
+        <p>Flag affiliation is not just a marketing choice — it is a financial commitment that directly impacts your NOI. Know exactly what you're paying in franchise and central service fees, and ensure the distribution power you're buying justifies the cost relative to the asset's demand profile.</p>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-num">3</div>
+      <div class="pillar-content">
+        <h3>Buy at the Right Cap Rate for the Right Reasons</h3>
+        <p>Today's market averages 8–8.5% for stabilized assets. An artificially high cap rate often signals hidden risk — a distressed operator, a looming brand flag expiration, or a market with oversupply on the horizon. Discipline in underwriting the income — not just the headline yield — is what separates a great deal from a costly mistake.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h2>See What's in the Pipeline</h2>
+    <p>We're actively underwriting opportunities that fit this playbook. If you'd like to see what's in the current pipeline — or just talk through how hospitality fits your portfolio — we'd like to hear from you.</p>
+    <a href="mailto:Umang@thehonestcapital.com" class="cta-btn">Reply to This Email</a>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-logo">Honest Capital Group</div>
+    <div class="footer-links">
+      <a href="https://www.thehonestcapital.com/current-investments/">Current Investments</a>
+      <a href="https://www.thehonestcapital.com/about/">About Us</a>
+      <a href="https://investor.avestorinc.com/honestcapitalll">Investor Portal</a>
+      <a href="https://www.thehonestcapital.com/contact/">Contact</a>
+    </div>
+    <div class="footer-contact">
+      Dallas, TX &nbsp;·&nbsp; <a href="tel:3135222345">313-522-2345</a> &nbsp;·&nbsp; <a href="mailto:Umang@thehonestcapital.com">Umang@thehonestcapital.com</a>
+    </div>
+    <div class="disclaimer">
+      <strong style="color:#5a5248;">Disclaimer:</strong> This newsletter is for informational purposes only and does not constitute an offer to sell or a solicitation of an offer to buy any securities. Any investment in hotel real estate involves significant risks, including the potential loss of principal. Past performance is not indicative of future results. This content is intended solely for accredited investors as defined under applicable securities laws. Honest Capital Group does not provide legal, tax, or investment advice. Please consult your own advisors before making any investment decision. &copy; 2026 Honest Capital Group. All rights reserved.
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
